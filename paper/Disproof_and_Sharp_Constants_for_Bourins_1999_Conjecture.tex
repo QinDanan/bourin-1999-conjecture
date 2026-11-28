@@ -1,0 +1,675 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,64,116}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Disproof of Bourin's 1999 Norm Inequality Conjecture and Sharp Universal Constants},
+  pdfauthor={Sen Cao}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\Mn}{\mathbb{M}_n}
+\newcommand{\Mnplus}{\mathbb{M}_n^+}
+\newcommand{\Mnsa}{\mathbb{M}_n^{\mathrm{sa}}}
+
+\title{\textbf{Disproof of Bourin's 1999 Norm Inequality Conjecture\\and Sharp Universal Constants}}
+\author{Sen Cao}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 1999, J.-C.~Bourin conjectured that for every normal matrix $Z \in \Mn$, every monotone pair $(A,B)$ of positive semidefinite matrices in $\Mnplus$, and every symmetric (unitarily invariant) norm $\|\cdot\|$,
+\[
+  \|AZB\| \le \sqrt{2}\,\|ZAB\|.
+\]
+This problem was reiterated as Conjecture~A in Bourin's 2023 monograph \emph{A Journey into Matrix Analysis} and again in Bourin and Zhang's 2026 survey on matrix triangle inequalities, where the best known universal constant is $8$ (attributed to E.~Ricard via private communication).
+
+We resolve the conjecture in the negative and establish sharp universal constants across all dimensions. First, we exhibit an explicit $4\times 4$ counterexample with strictly positive definite integer diagonal matrices $A, B$ and a real symmetric tridiagonal integer matrix $Z$ for which $\|AZB\|_\infty / \|ZAB\|_\infty > 1.4283 > \sqrt{2}$, verifiable by hand in a few lines. Second, we construct an explicit $2m\times 2m$ real symmetric tridiagonal staircase family ($m \ge 2$) showing that for the operator norm and every fixed Ky Fan $k$-norm, the ratio $\|AZB\|_{(k)} / \|ZAB\|_{(k)}$ approaches $2$ as $m \to \infty$; hence any universal constant must satisfy $C \ge 2$. Third, the same family refutes the $\sqrt{2}$ bound for every Schatten $p$-norm with $p > p_0 \approx 5.1571$, and in particular for every integer $p \ge 6$ (including an explicit $8\times 8$ integer counterexample for $p=6$). Fourth, we prove that the conjecture \emph{does} hold for all symmetric norms whenever $n \le 3$---with sharp constant $1$ for $n=2$, and sharp constant $\sqrt{2}$ for $n=3$ (via Bourin's Hilbert--Schmidt inequality applied to both $AZB$ and its second compound matrix $C_2(AZB)$)---establishing that $n=4$ is the exact minimum counterexample dimension. Finally, using a concave-envelope harmonic-mean matrix compression and a shared-modulus trace contraction, we prove all-dimension upper bounds showing that the optimal universal constant is exactly $2$ both for the operator norm (all normal $Z$) and for all symmetric norms when $Z$ is Hermitian, while $\|AZB\| \le 2\sqrt{2}\,\|ZAB\|$ holds for all normal $Z$ and all symmetric norms (narrowing the general universal constant to $[2, 2\sqrt{2}]$).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Unitarily invariant norms; Normal matrices; Monotone pairs; Bourin's conjecture; Sharp constants; Ky Fan norms; Schatten $p$-norms; Compound matrices; Matrix compression.\\
+\textbf{MSC (2020):} 15A60, 15A42, 47A30.
+
+\section{Introduction}
+
+Let $\Mn$ denote the algebra of $n\times n$ complex matrices, $\Mnsa$ the real subspace of Hermitian matrices, and $\Mnplus$ the cone of positive semidefinite matrices. A pair $(A,B)$ in $\Mnplus$ is called a \emph{monotone pair} if there exist $C \in \Mnsa$ and non-decreasing functions $f,g : \mathbb{R} \to [0,\infty)$ such that $A = f(C)$ and $B = g(C)$. Equivalently, $A$ and $B$ commute and can be simultaneously diagonalized in an orthonormal basis with eigenvalues ordered in the same non-increasing order:
+\[
+  A = \diag(a_1,\dots,a_n), \quad B = \diag(b_1,\dots,b_n), \quad
+  a_1 \ge \cdots \ge a_n \ge 0,\;\; b_1 \ge \cdots \ge b_n \ge 0.
+\]
+A norm $\|\cdot\|$ on $\Mn$ is called \emph{symmetric} (or \emph{unitarily invariant}) if $\|UXV\| = \|X\|$ for all $X \in \Mn$ and all unitary matrices $U,V \in \Mn$. Primary examples include the operator norm $\|X\|_\infty = s_1(X)$, the Ky Fan $k$-norms $\|X\|_{(k)} = \sum_{j=1}^k s_j(X)$ ($1 \le k \le n$), and the Schatten $p$-norms $\|X\|_p = \bigl(\sum_{j=1}^n s_j(X)^p\bigr)^{1/p}$ ($1 \le p < \infty$), where $s_1(X) \ge \cdots \ge s_n(X) \ge 0$ denote the singular values of $X$.
+
+In~\cite{Bourin1999}, J.-C.~Bourin established the Hilbert--Schmidt norm inequality
+\begin{equation}\label{eq:HS}
+  \|AZB\|_2 \le \|ZAB\|_2
+\end{equation}
+for every normal matrix $Z \in \Mn$ and every monotone pair $(A,B)$ in $\Mnplus$, and posed the following conjecture for general symmetric norms (see also~\cite{Bourin2003,Bourin2005,Bourin2006}, Conjecture~A in~\cite[Chapter~1, p.~14]{Bourin2023}, and Remark~3.17 in~\cite{BourinZhang2026}):
+
+\medskip
+\noindent\textbf{Bourin's 1999 Conjecture (Conjecture~A).} \emph{For every normal matrix $Z \in \Mn$, every monotone pair $(A,B)$ in $\Mnplus$, and every symmetric norm $\|\cdot\|$,}
+\begin{equation}\label{eq:bourin}
+  \|AZB\| \le \sqrt{2}\,\|ZAB\|.
+\end{equation}
+\medskip
+
+In~\cite[p.~14]{Bourin2023}, Bourin noted that E.~Ricard (private communication) proved that a universal constant exists: $\|AZB\| \le 8\,\|ZAB\|$ holds for all normal $Z$, all monotone pairs $(A,B)$, and all symmetric norms. However, the conjectural constant $\sqrt{2}$ in~\eqref{eq:bourin}, the exact dimensional threshold, and the optimal universal constants remained open.
+
+In this paper we refute~\eqref{eq:bourin}, determine its exact dimensional threshold, and establish sharp all-dimension upper bounds. Our main results are summarized in Table~\ref{tab:summary} and organized as follows:
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:4x4}:} An explicit strictly positive definite $4\times 4$ integer counterexample to~\eqref{eq:bourin} for the operator norm, yielding $\|AZB\|_\infty / \|ZAB\|_\infty = 1.42837\dots > \sqrt{2}$.
+  \item \textbf{Theorem~\ref{thm:staircase}:} An explicit $2m\times 2m$ real symmetric tridiagonal staircase family ($m \ge 2$) showing that for the operator norm and every fixed Ky Fan $k$-norm, any universal constant $C$ in $\|AZB\| \le C\|ZAB\|$ must satisfy $C \ge 2$.
+  \item \textbf{Theorem~\ref{thm:schatten}:} The same staircase family refutes~\eqref{eq:bourin} for every Schatten $p$-norm with $p > p_0 \approx 5.157087$, including every integer $p \ge 6$ (with an explicit $8\times 8$ integer counterexample for $p=6$).
+  \item \textbf{Theorem~\ref{thm:lowdim} and Corollary~\ref{cor:min-dim}:} A complete proof that~\eqref{eq:bourin} \emph{holds} for every symmetric norm whenever $n \le 3$---with sharp constant $1$ for $n=2$ and sharp constant $\sqrt{2}$ for $n=3$---proving that $n=4$ is the exact minimum dimension in which Bourin's conjecture fails.
+  \item \textbf{Theorem~\ref{thm:upper}:} All-dimension upper bounds proved via a concave-envelope harmonic-mean matrix compression and a shared-modulus trace contraction, establishing that the sharp universal constant is \textbf{exactly $2$} for the operator norm (all normal $Z$) and for all symmetric norms when $Z$ is Hermitian, while $\|AZB\| \le 2\sqrt{2}\,\|ZAB\|$ holds for all normal $Z$ and all symmetric norms (and $\|AZB\|_p \le 2c^{1/p}\|ZAB\|_p$ for Schatten $p$-norms, with $c=1$ for Hermitian $Z$ and $c=\sqrt{2}$ for general normal $Z$).
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of optimal constants $C$ in $\|AZB\| \le C\|ZAB\|$ for monotone pairs $(A,B) \in \Mnplus$ and normal $Z \in \Mn$. Rows marked ``Universal (all $n$)'' give dimension-independent constants over all $n \ge 1$ (and, where indicated, uniformly over all symmetric norms; individual norms such as $\|\cdot\|_2$ may admit smaller constants).}
+\label{tab:summary}
+\begin{tabularx}{\linewidth}{@{}lXcc@{}}
+\toprule
+Regime & Matrix / norm class & Previously known & This paper \\
+\midrule
+Fixed $n = 2$ & Normal $Z$, all symmetric norms & $\le 8$ (conj.\ $\sqrt{2}$) & $1$ (sharp) \\
+Fixed $n = 3$ & Normal $Z$, all symmetric norms & $\le 8$ (conj.\ $\sqrt{2}$) & $\sqrt{2}$ (sharp) \\
+Universal (all $n$) & Normal $Z$, operator norm $\|\cdot\|_\infty$ & $\le 8$ (conj.\ $\sqrt{2}$) & $2$ (sharp) \\
+Universal (all $n$) & Hermitian $Z = Z^*$, all symmetric norms & $\le 8$ (conj.\ $\sqrt{2}$) & $2$ (sharp) \\
+Universal (all $n$) & Normal $Z$, all symmetric norms & $\le 8$ (conj.\ $\sqrt{2}$) & $[2,\, 2\sqrt{2}]$ \\
+Universal (all $n$) & Normal $Z$, Schatten $p$-norm ($p > 5.1571$) & $\le 8$ (conj.\ $\sqrt{2}$) & $> \sqrt{2}$, $\le 2\cdot 2^{1/(2p)}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{An Explicit \texorpdfstring{$4\times 4$}{4x4} Strictly Positive Definite Counterexample}
+
+\begin{theorem}\label{thm:4x4}
+Let $A, B, Z \in \mathbb{M}_4$ be the integer matrices
+\[
+  A = \diag(4,4,1,1), \qquad
+  B = \diag(16,4,4,1), \qquad
+  Z = \begin{pmatrix}
+    0 & 1 & 0 & 0 \\
+    1 & 0 & 4 & 0 \\
+    0 & 4 & 0 & 16 \\
+    0 & 0 & 16 & 0
+  \end{pmatrix}.
+\]
+Then $A$ and $B$ are strictly positive definite and form a monotone pair, $Z$ is real symmetric (hence normal), and
+\[
+  \|AZB\|_\infty^2 = 256\bigl(24 + 8\sqrt{5}\bigr), \qquad
+  \|ZAB\|_\infty^2 = 128\bigl(33 + \sqrt{65}\bigr).
+\]
+Consequently,
+\[
+  \frac{\|AZB\|_\infty}{\|ZAB\|_\infty}
+  = \sqrt{\frac{48 + 16\sqrt{5}}{33 + \sqrt{65}}}
+  = 1.42837163\dots > \sqrt{2} = 1.41421356\dots,
+\]
+disproving~\eqref{eq:bourin}.
+\end{theorem}
+
+\begin{proof}
+Clearly $A > 0$, $B > 0$, both diagonal sequences $(4,4,1,1)$ and $(16,4,4,1)$ are non-increasing, and $Z = Z^T$ is real symmetric, hence normal. Direct matrix multiplication gives
+\[
+  M := \frac{1}{16}AZB = \begin{pmatrix}
+    0 & 1 & 0 & 0 \\
+    4 & 0 & 4 & 0 \\
+    0 & 1 & 0 & 1 \\
+    0 & 0 & 4 & 0
+  \end{pmatrix},
+  \qquad
+  N := \frac{1}{16}ZAB = \begin{pmatrix}
+    0 & 1 & 0 & 0 \\
+    4 & 0 & 1 & 0 \\
+    0 & 4 & 0 & 1 \\
+    0 & 0 & 4 & 0
+  \end{pmatrix}.
+\]
+Because $M$ and $N$ are tridiagonal with zero main diagonal, both $M^TM$ and $N^TN$ decouple into direct sums of two $2\times 2$ blocks indexed by the odd columns $\{1,3\}$ and the even columns $\{2,4\}$.
+
+For $M$, the odd-column block is
+\[
+  M_{\mathrm{even,odd}}^T M_{\mathrm{even,odd}}
+  = \begin{pmatrix} 4 & 0 \\ 4 & 4 \end{pmatrix}
+    \begin{pmatrix} 4 & 4 \\ 0 & 4 \end{pmatrix}
+  = 16 \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix},
+\]
+whose eigenvalues are $16 \cdot \frac{3 \pm \sqrt{5}}{2} = 24 \pm 8\sqrt{5}$. The even-column block is $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}^T \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$, with eigenvalues $\frac{3 \pm \sqrt{5}}{2} < 24 + 8\sqrt{5}$. Thus $\|M\|_\infty^2 = 24 + 8\sqrt{5}$, and hence $\|AZB\|_\infty^2 = 256(24 + 8\sqrt{5})$.
+
+For $N$, the odd-column block is
+\[
+  N_{\mathrm{even,odd}}^T N_{\mathrm{even,odd}}
+  = \begin{pmatrix} 4 & 0 \\ 1 & 4 \end{pmatrix}
+    \begin{pmatrix} 4 & 1 \\ 0 & 4 \end{pmatrix}
+  = \begin{pmatrix} 16 & 4 \\ 4 & 17 \end{pmatrix},
+\]
+whose eigenvalues are $\frac{33 \pm \sqrt{65}}{2}$. The even-column block is
+\[
+  N_{\mathrm{odd,even}}^T N_{\mathrm{odd,even}}
+  = \begin{pmatrix} 1 & 4 \\ 0 & 1 \end{pmatrix}
+    \begin{pmatrix} 1 & 0 \\ 4 & 1 \end{pmatrix}
+  = \begin{pmatrix} 17 & 4 \\ 4 & 1 \end{pmatrix},
+\]
+whose eigenvalues are $9 \pm 4\sqrt{5}$. Since $9 + 4\sqrt{5} < 18 < 20.5 < \frac{33 + \sqrt{65}}{2}$, we have $\|N\|_\infty^2 = \frac{33 + \sqrt{65}}{2}$, and hence $\|ZAB\|_\infty^2 = 128(33 + \sqrt{65})$.
+
+Finally, $\|AZB\|_\infty^2 > 2\|ZAB\|_\infty^2$ is equivalent to $24 + 8\sqrt{5} > 33 + \sqrt{65}$, i.e., $8\sqrt{5} > 9 + \sqrt{65}$. Squaring both sides yields
+\[
+  320 > 146 + 18\sqrt{65} \iff 29 > 3\sqrt{65} \iff 841 > 585,
+\]
+which holds strictly.
+\end{proof}
+
+\begin{remark}
+Replacing $B$ by the positive semidefinite matrix $B_0 = \diag(4,1,1,0)$ yields the exact same operator-norm ratio $\sqrt{(48+16\sqrt{5})/(33+\sqrt{65})}$. More generally, replacing the scaling base $4$ by $r \ge 4$ gives $A = \diag(r,r,1,1)$, $B = \diag(r^2,r,r,1)$, $Z = \mathrm{tridiag}(1,r,r^2)$, whose operator-norm ratio converges as $r \to \infty$ to the golden ratio $\phi = \frac{1+\sqrt{5}}{2} \approx 1.618034$.
+\end{remark}
+
+\section{The Staircase Family and the Asymptotic Lower Bound \texorpdfstring{$C \ge 2$}{C >= 2}}
+
+We now generalize the $4\times 4$ construction to arbitrary even dimension $n = 2m$. For every integer $m \ge 2$ and every $t \in (0,1)$, define $2m \times 2m$ matrices $A_m(t), B_m(t), Z_m(t)$ by
+\begin{align}
+  A_m(t) &= \diag(a_1, \dots, a_{2m}), & a_k &= t^{\lfloor (k-1)/2 \rfloor}, \label{eq:Am}\\
+  B_m(t) &= \diag(b_1, \dots, b_{2m}), & b_k &= t^{\lfloor k/2 \rfloor}, \label{eq:Bm}
+\end{align}
+and let $Z_m(t)$ be the real symmetric tridiagonal matrix with zero diagonal and off-diagonal entries
+\begin{equation}\label{eq:Zm}
+  \bigl(Z_m(t)\bigr)_{k,k+1} = \bigl(Z_m(t)\bigr)_{k+1,k} = t^{1-k} \qquad (1 \le k \le 2m-1).
+\end{equation}
+Since $0 < t < 1$, both $A_m(t)$ and $B_m(t)$ are strictly positive definite with non-increasing diagonals, so $(A_m(t), B_m(t))$ is a monotone pair in $\mathbb{M}_{2m}^+$, and $Z_m(t)$ is real symmetric (hence normal). Observe that
+\begin{equation}\label{eq:ab-prod}
+  a_k b_k = t^{\lfloor (k-1)/2 \rfloor + \lfloor k/2 \rfloor} = t^{k-1} \qquad (1 \le k \le 2m).
+\end{equation}
+
+Let $S_{2m-1} \in \mathbb{M}_{2m}$ denote the downward shift matrix with $(S_{2m-1})_{k+1,k} = 1$ for $1 \le k \le 2m-1$ and all other entries $0$, and let $J_m \in \mathbb{M}_m$ denote the $m\times m$ upper bidiagonal Jordan block with $(J_m)_{r,r} = 1$ ($1 \le r \le m$) and $(J_m)_{r,r+1} = 1$ ($1 \le r \le m-1$).
+
+\begin{lemma}\label{lem:jordan-sv}
+For every integer $m \ge 1$, the singular values of $J_m$ are
+\[
+  s_j(J_m) = 2\cos\!\left(\frac{j\pi}{2m+1}\right) \qquad (j = 1, 2, \dots, m).
+\]
+\end{lemma}
+
+\begin{proof}
+The case $m = 1$ is immediate since $J_1 = (1)$ and $2\cos(\pi/3) = 1$. Assume henceforth that $m \ge 2$. The Gram matrix $G = J_m^T J_m \in \mathbb{M}_m$ is symmetric tridiagonal with $G_{1,1} = 1$, $G_{r,r} = 2$ for $2 \le r \le m$, and $G_{r,r+1} = G_{r+1,r} = 1$ for $1 \le r \le m-1$. Fix $j \in \{1,\dots,m\}$, set $\alpha_j = \frac{j\pi}{2m+1}$, and define $v^{(j)} \in \mathbb{R}^m$ by
+\[
+  v^{(j)}_r = \sin\bigl((2r-1)\alpha_j\bigr) \qquad (1 \le r \le m).
+\]
+Note that $v^{(j)} \neq 0$ because $0 < \alpha_j < \pi/2$, so $v^{(j)}_1 = \sin(\alpha_j) > 0$. Using the trigonometric identity $\sin((2r-3)\alpha) + \sin((2r+1)\alpha) = 2\cos(2\alpha)\sin((2r-1)\alpha)$ and $2 + 2\cos(2\alpha_j) = 4\cos^2(\alpha_j)$:
+\begin{itemize}
+  \item For $r = 1$: $(Gv^{(j)})_1 = \sin(\alpha_j) + \sin(3\alpha_j) = \bigl(2 + 2\cos(2\alpha_j)\bigr)\sin(\alpha_j) = 4\cos^2(\alpha_j) v^{(j)}_1$.
+  \item For $2 \le r \le m-1$: $(Gv^{(j)})_r = v^{(j)}_{r-1} + 2v^{(j)}_r + v^{(j)}_{r+1} = \bigl(2 + 2\cos(2\alpha_j)\bigr)v^{(j)}_r = 4\cos^2(\alpha_j) v^{(j)}_r$.
+  \item For $r = m$: since $(2m+1)\alpha_j = j\pi$, we have $\sin((2m+1)\alpha_j) = 0$, so
+  \[
+    (Gv^{(j)})_m = v^{(j)}_{m-1} + 2v^{(j)}_m + \sin\bigl((2m+1)\alpha_j\bigr) = 4\cos^2(\alpha_j) v^{(j)}_m.
+  \]
+\end{itemize}
+Because $4\cos^2(\alpha_1) > \cdots > 4\cos^2(\alpha_m) > 0$ are $m$ distinct eigenvalues of $G = J_m^T J_m$, taking square roots gives $s_j(J_m) = 2\cos(\alpha_j)$ for $1 \le j \le m$.
+\end{proof}
+
+\begin{theorem}\label{thm:staircase}
+For every integer $m \ge 2$ and every $t \in (0,1)$, the matrices $A_m(t), B_m(t), Z_m(t)$ defined in~\eqref{eq:Am}--\eqref{eq:Zm} satisfy
+\begin{equation}\label{eq:ZAB-exact}
+  Z_m(t) A_m(t) B_m(t) = S_{2m-1} + t\,S_{2m-1}^T,
+\end{equation}
+and as $t \to 0^+$, the nonzero singular values of $A_m(t)Z_m(t)B_m(t)$ converge to $s_j(J_m) = 2\cos\bigl(\frac{j\pi}{2m+1}\bigr)$ ($1 \le j \le m$), while the singular values of $Z_m(t)A_m(t)B_m(t)$ converge to $(\underbrace{1,\dots,1}_{2m-1}, 0)$. Consequently, for every fixed integer $k \ge 1$ and $m \ge k$,
+\begin{equation}\label{eq:KF-limit}
+  \lim_{t \to 0^+} \frac{\|A_m(t) Z_m(t) B_m(t)\|_{(k)}}{\|Z_m(t) A_m(t) B_m(t)\|_{(k)}}
+  = \frac{1}{k}\sum_{j=1}^k 2\cos\!\left(\frac{j\pi}{2m+1}\right)
+  \xrightarrow{m \to \infty} 2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $Z_m(t)A_m(t)B_m(t)$, using~\eqref{eq:Zm} and~\eqref{eq:ab-prod} gives, for every $1 \le k \le 2m-1$,
+\[
+  \bigl(Z_m(t)A_m(t)B_m(t)\bigr)_{k+1,k} = t^{1-k} a_k b_k = 1, \qquad
+  \bigl(Z_m(t)A_m(t)B_m(t)\bigr)_{k,k+1} = t^{1-k} a_{k+1} b_{k+1} = t,
+\]
+which proves~\eqref{eq:ZAB-exact}. Hence $Z_m(t)A_m(t)B_m(t) \to S_{2m-1}$ as $t \to 0^+$, and the singular values of $S_{2m-1}$ are $(\underbrace{1,\dots,1}_{2m-1}, 0)$.
+
+For $A_m(t)Z_m(t)B_m(t)$, the only nonzero entries lie on the subdiagonal and superdiagonal:
+\begin{itemize}
+  \item Subdiagonal $(k+1,k)$: when $k = 2r-1$ ($1 \le r \le m$), $a_{2r} = t^{r-1}$ and $b_{2r-1} = t^{r-1}$, so
+  \[
+    \bigl(A_m(t)Z_m(t)B_m(t)\bigr)_{2r, 2r-1} = t^{2-2r} \cdot t^{r-1} \cdot t^{r-1} = 1;
+  \]
+  when $k = 2r$ ($1 \le r \le m-1$), $a_{2r+1} = t^r$ and $b_{2r} = t^r$, so $(A_m(t)Z_m(t)B_m(t))_{2r+1,2r} = t^{1-2r}\cdot t^{2r} = t$.
+  \item Superdiagonal $(k,k+1)$: when $k = 2r-1$ ($1 \le r \le m$), $a_{2r-1} = t^{r-1}$ and $b_{2r} = t^r$, so $(A_m(t)Z_m(t)B_m(t))_{2r-1,2r} = t^{2-2r}\cdot t^{2r-1} = t$; when $k = 2r$ ($1 \le r \le m-1$), $a_{2r} = t^{r-1}$ and $b_{2r+1} = t^r$, so
+  \[
+    \bigl(A_m(t)Z_m(t)B_m(t)\bigr)_{2r, 2r+1} = t^{1-2r} \cdot t^{r-1} \cdot t^r = 1.
+  \]
+\end{itemize}
+Therefore, as $t \to 0^+$, $A_m(t)Z_m(t)B_m(t)$ converges entrywise to the matrix $L_m \in \mathbb{M}_{2m}$ whose even-row, odd-column submatrix is $J_m$ and whose remaining entries are all zero. By continuity of singular values and Lemma~\ref{lem:jordan-sv}, the singular values of $A_m(t)Z_m(t)B_m(t)$ converge to $s_1(J_m), \dots, s_m(J_m)$ together with $m$ zeros. For any fixed $k \le m$, $\|S_{2m-1}\|_{(k)} = k$ and $\|L_m\|_{(k)} = \sum_{j=1}^k 2\cos\bigl(\frac{j\pi}{2m+1}\bigr)$, establishing~\eqref{eq:KF-limit}.
+\end{proof}
+
+\begin{corollary}\label{cor:lower-bound-2}
+Let $C > 0$ be any constant such that $\|AZB\| \le C\|ZAB\|$ holds for all $n \ge 1$, all real symmetric $Z \in \Mn$, all strictly positive definite monotone pairs $(A,B) \in \Mnplus$, and all symmetric norms $\|\cdot\|$ (or even just the operator norm $\|\cdot\|_\infty$, or any fixed Ky Fan $k$-norm $\|\cdot\|_{(k)}$). Then $C \ge 2$.
+\end{corollary}
+
+\begin{table}[!htbp]
+\centering
+\caption{Limiting ratios $\lim_{t \to 0^+} \|A_m(t)Z_m(t)B_m(t)\| / \|Z_m(t)A_m(t)B_m(t)\|$ for the $2m\times 2m$ staircase family across operator, Ky Fan, and Schatten norms.}
+\label{tab:staircase}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $n = 2m$ & Operator ($\|\cdot\|_\infty$) & Ky Fan $\|\cdot\|_{(2)}$ & Ky Fan $\|\cdot\|_{(3)}$ & Schatten $\|\cdot\|_6$ \\
+\midrule
+2  &   4 & 1.618034 & 1.118034 & ---      & 1.348006 \\
+3  &   6 & 1.801938 & 1.524459 & 1.164653 & 1.402175 \\
+4  &   8 & 1.879385 & 1.705737 & 1.470491 & 1.422509 \\
+5  &  10 & 1.918986 & 1.800747 & 1.637071 & 1.433206 \\
+10 &  20 & 1.977662 & 1.944404 & 1.896915 & 1.451926 \\
+50 & 100 & 1.999033 & 1.997582 & 1.995487 & 1.464819 \\
+$\infty$ & $\infty$ & 2.000000 & 2.000000 & 2.000000 & $10^{1/6} \approx 1.467799$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Failure for Schatten \texorpdfstring{$p$}{p}-Norms}
+
+Bourin's Hilbert--Schmidt inequality~\eqref{eq:HS} shows that~\eqref{eq:bourin} holds with constant $1$ for the Schatten $2$-norm. We now show that the staircase family refutes~\eqref{eq:bourin} for every Schatten $p$-norm above an explicit threshold $p_0 \approx 5.1571$.
+
+\begin{theorem}\label{thm:schatten}
+For every real $p \in [1,\infty)$, the staircase family~\eqref{eq:Am}--\eqref{eq:Zm} satisfies
+\begin{equation}\label{eq:Lp}
+  \lim_{m \to \infty} \lim_{t \to 0^+}
+  \frac{\|A_m(t) Z_m(t) B_m(t)\|_p}{\|Z_m(t) A_m(t) B_m(t)\|_p}
+  = 2\left(\frac{\Gamma\bigl(\frac{p+1}{2}\bigr)}{2\sqrt{\pi}\,\Gamma\bigl(\frac{p}{2}+1\bigr)}\right)^{1/p}
+  =: L(p).
+\end{equation}
+In particular, for every positive integer $k$,
+\begin{equation}\label{eq:L2k}
+  L(2k) = \left(\frac{1}{2}\binom{2k}{k}\right)^{1/(2k)}.
+\end{equation}
+The function $L(p)$ is strictly increasing on $[1,\infty)$ and equals $\sqrt{2}$ at the unique root $p_0 = 5.15708663\dots$. Consequently, Bourin's conjecture~\eqref{eq:bourin} fails for the Schatten $p$-norm for every $p > p_0$, and in particular for every integer $p \ge 6$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:staircase}, for fixed $m \ge 2$ and $p \in [1,\infty)$,
+\[
+  \lim_{t \to 0^+} \frac{\|A_m(t) Z_m(t) B_m(t)\|_p^p}{\|Z_m(t) A_m(t) B_m(t)\|_p^p}
+  = \frac{1}{2m-1}\sum_{j=1}^m \left(2\cos\frac{j\pi}{2m+1}\right)^p.
+\]
+Recognizing the right-hand side as a Riemann sum on $[0,\pi/2]$ with step $\frac{\pi}{2m+1}$ gives
+\[
+  \lim_{m \to \infty} \frac{1}{2m-1}\sum_{j=1}^m \left(2\cos\frac{j\pi}{2m+1}\right)^p
+  = \frac{1}{\pi}\int_0^{\pi/2} (2\cos\theta)^p\,d\theta
+  = \frac{2^{p-1}}{\sqrt{\pi}}\,\frac{\Gamma\bigl(\frac{p+1}{2}\bigr)}{\Gamma\bigl(\frac{p}{2}+1\bigr)},
+\]
+where we used Wallis's beta-function identity $\int_0^{\pi/2} \cos^p\theta\,d\theta = \frac{\sqrt{\pi}\,\Gamma((p+1)/2)}{2\,\Gamma(p/2+1)}$. Taking $p$-th roots yields~\eqref{eq:Lp}. When $p = 2k$, $\frac{2^{2k-1}\Gamma(k+1/2)}{\sqrt{\pi}\,\Gamma(k+1)} = \frac{1}{2}\binom{2k}{k}$, giving~\eqref{eq:L2k}.
+
+To see that $L(p)$ is strictly increasing on $[1,\infty)$, write $L(p) = \bigl(\frac{1}{2}\,\mathbb{E}[X^p]\bigr)^{1/p}$ where $X = 2\cos\Theta$ with $\Theta$ uniform on $[0,\pi/2]$. For any $1 \le p < q$, Lyapunov's inequality gives $(\mathbb{E}[X^p])^{1/p} < (\mathbb{E}[X^q])^{1/q}$ (strict since $X$ is non-constant), and $2^{-1/p} < 2^{-1/q}$, so $L(p) < L(q)$. Evaluating~\eqref{eq:L2k} at $p = 6$ gives
+\[
+  L(6) = \left(\frac{1}{2}\binom{6}{3}\right)^{1/6} = 10^{1/6} = 1.46779927\dots > 8^{1/6} = \sqrt{2},
+\]
+while $L(5) = \bigl(\frac{256}{15\pi}\bigr)^{1/5} = 1.40281295\dots < \sqrt{2}$, so the unique root satisfies $p_0 \in (5,6)$ with $p_0 = 5.15708663\dots$. For every $p > p_0$, choosing $m$ sufficiently large and $t > 0$ sufficiently small yields a strictly positive definite counterexample to~\eqref{eq:bourin} in the Schatten $p$-norm.
+\end{proof}
+
+\begin{remark}
+At $m = 4$ ($n = 8$) and $t = 1/20$, scaling~\eqref{eq:Am}--\eqref{eq:Zm} to integers gives
+\begin{align*}
+  A &= \diag(20^3, 20^3, 20^2, 20^2, 20, 20, 1, 1), \\
+  B &= \diag(20^4, 20^3, 20^3, 20^2, 20^2, 20, 20, 1), \\
+  Z &= \mathrm{tridiag}(1, 20, 20^2, 20^3, 20^4, 20^5, 20^6).
+\end{align*}
+Exact integer trace evaluation yields
+\[
+  \frac{\|AZB\|_6^6}{\|ZAB\|_6^6}
+  = \frac{\Tr\bigl(((AZB)^T AZB)^3\bigr)}{\Tr\bigl(((ZAB)^T ZAB)^3\bigr)}
+  = 8.1371317\dots > 8 = (\sqrt{2})^6,
+\]
+so $\|AZB\|_6 / \|ZAB\|_6 = 1.4182252\dots > \sqrt{2}$.
+\end{remark}
+
+\section{Complete Resolution for \texorpdfstring{$n \le 3$}{n <= 3} and Exact Minimum Dimension \texorpdfstring{$n = 4$}{n = 4}}
+
+We now prove that Bourin's conjecture~\eqref{eq:bourin} holds for \emph{every} symmetric norm whenever $n \le 3$, and that the constant $\sqrt{2}$ is sharp at $n = 3$. This establishes $n = 4$ as the exact minimum counterexample dimension and explains both the origin of $\sqrt{2}$ and the structural reason behind the transition from $n = 3$ to $n = 4$.
+
+\begin{theorem}\label{thm:lowdim}
+Let $Z \in \Mn$ be a normal matrix and let $(A,B)$ be a monotone pair in $\Mnplus$.
+\begin{enumerate}
+  \item If $n = 2$, then $\|AZB\| \le \|ZAB\|$ for every symmetric norm $\|\cdot\|$.
+  \item If $n = 3$, then for every symmetric norm $\|\cdot\|$,
+  \[
+    \|AZB\| \le \sqrt{2}\,\|ZAB\|.
+  \]
+  More precisely, $s_1(AZB)^2 \le s_1(ZAB)^2 + s_2(ZAB)^2$, $\|AZB\|_{(2)} \le \sqrt{2}\,\|ZAB\|_{(2)}$, and $\|AZB\|_1 \le 3^{1/4}\,\|ZAB\|_1 < \sqrt{2}\,\|ZAB\|_1$.
+  \item The constant $\sqrt{2}$ in~(2) is sharp: for $t \in (0,1)$, the strictly positive definite monotone pair $A(t) = \diag(1,1,t^2)$, $B(t) = \diag(1,t,t)$ and real symmetric matrix
+  \[
+    Z(t) = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & t^{-1} \\ 0 & t^{-1} & 0 \end{pmatrix}
+  \]
+  satisfy $\lim_{t \to 0^+} \|A(t)Z(t)B(t)\|_\infty / \|Z(t)A(t)B(t)\|_\infty = \sqrt{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Without loss of generality $A = \diag(a_1,a_2)$ and $B = \diag(b_1,b_2)$ with $a_1 \ge a_2 \ge 0$ and $b_1 \ge b_2 \ge 0$. Since $Z$ is normal, $(Z^*Z)_{11} = (ZZ^*)_{11}$ implies $|z_{12}| = |z_{21}|$. Hence
+\[
+  \|AZB\|_2^2 - \|ZAB\|_2^2
+  = -(a_1^2 - a_2^2)(b_1^2 - b_2^2)|z_{12}|^2 \le 0,
+\]
+while $|\det(AZB)| = |\det(ZAB)|$. Writing $s_1 \ge s_2 \ge 0$ for singular values, the two relations
+\[
+  s_1(AZB)^2 + s_2(AZB)^2 \le s_1(ZAB)^2 + s_2(ZAB)^2, \qquad
+  s_1(AZB)s_2(AZB) = s_1(ZAB)s_2(ZAB)
+\]
+imply both $s_1(AZB) \le s_1(ZAB)$ and $s_1(AZB) + s_2(AZB) \le s_1(ZAB) + s_2(ZAB)$. By Ky Fan's dominance theorem, $\|AZB\| \le \|ZAB\|$ for every symmetric norm on $\mathbb{M}_2$.
+
+(2) Let $u_1 \ge u_2 \ge u_3 \ge 0$ and $v_1 \ge v_2 \ge v_3 \ge 0$ be the singular values of $AZB$ and $ZAB$, respectively, and set $x_j = u_j^2$, $y_j = v_j^2$ ($j=1,2,3$) and $S = y_1 + y_2 + y_3$. By Bourin's Hilbert--Schmidt inequality~\eqref{eq:HS} and multiplicativity of the determinant,
+\begin{equation}\label{eq:n3-basic}
+  x_1 + x_2 + x_3 \le y_1 + y_2 + y_3 = S, \qquad
+  x_1 x_2 x_3 = y_1 y_2 y_3.
+\end{equation}
+By Ky Fan's dominance theorem, it suffices to verify $\|AZB\|_{(k)} \le \sqrt{2}\,\|ZAB\|_{(k)}$ for $k = 1, 2, 3$.
+
+\emph{Case $k = 1$ (Operator norm).} We prove the stronger bound $x_1 \le y_1 + y_2$. If $y_3 = 0$, this follows immediately from~\eqref{eq:n3-basic}: $x_1 \le x_1 + x_2 + x_3 \le y_1 + y_2$. Assume now that $y_3 > 0$ and suppose for contradiction that $x_1 > y_1 + y_2$. Since $x_2 + x_3 \le S - x_1$, the AM--GM inequality yields
+\[
+  y_1 y_2 y_3 = x_1 x_2 x_3 \le \frac{1}{4}\,x_1(S - x_1)^2.
+\]
+The function $f(x) = x(S - x)^2$ has derivative $f'(x) = (S - x)(S - 3x) < 0$ on $(S/3, S)$. Since $y_1 + y_2 \ge \frac{2}{3}S > \frac{1}{3}S$, we have $x_1 \in (y_1 + y_2, S]$, and hence
+\[
+  y_1 y_2 y_3 \le \frac{1}{4} f(x_1) < \frac{1}{4} f(y_1 + y_2) = \frac{1}{4}(y_1 + y_2) y_3^2.
+\]
+However, $y_3 \le y_2 \le y_1$ implies $(y_1 + y_2)y_3 = y_1 y_3 + y_2 y_3 \le 2 y_1 y_2$, so $\frac{1}{4}(y_1 + y_2)y_3^2 \le \frac{1}{2} y_1 y_2 y_3 < y_1 y_2 y_3$, a contradiction. Thus $x_1 \le y_1 + y_2 \le 2 y_1$, giving $\|AZB\|_\infty \le \sqrt{2}\,\|ZAB\|_\infty$.
+
+\emph{Case $k = 2$ (Ky Fan $2$-norm).} By Cauchy--Schwarz and~\eqref{eq:n3-basic},
+\[
+  (u_1 + u_2)^2 \le 2(x_1 + x_2) \le 2(y_1 + y_2 + y_3)
+  \le 2\bigl(v_1^2 + v_2^2 + 2 v_1 v_2\bigr) = 2(v_1 + v_2)^2,
+\]
+where we used $y_3 \le y_2 \le \sqrt{y_1 y_2} \le 2 v_1 v_2$. Hence $\|AZB\|_{(2)} \le \sqrt{2}\,\|ZAB\|_{(2)}$.
+
+\emph{Case $k = 3$ (Trace norm).} Let $C_2(X) \in \mathbb{M}_3$ denote the second compound matrix of $X \in \mathbb{M}_3$. Because $C_2$ is multiplicative and commutes with adjoints, $C_2(Z)$ is normal and $C_2(AZB) = C_2(A)C_2(Z)C_2(B)$. Moreover, assuming without loss of generality that $A = \diag(a_1,a_2,a_3)$ and $B = \diag(b_1,b_2,b_3)$ with $a_1 \ge a_2 \ge a_3 \ge 0$ and $b_1 \ge b_2 \ge b_3 \ge 0$, we have
+\[
+  C_2(A) = \diag(a_1 a_2, a_1 a_3, a_2 a_3), \qquad
+  C_2(B) = \diag(b_1 b_2, b_1 b_3, b_2 b_3),
+\]
+whose diagonal entries are both in non-increasing order ($a_1 a_2 \ge a_1 a_3 \ge a_2 a_3 \ge 0$ and $b_1 b_2 \ge b_1 b_3 \ge b_2 b_3 \ge 0$). Thus $(C_2(A), C_2(B))$ is a monotone pair in $\mathbb{M}_3^+$. Applying Bourin's Hilbert--Schmidt inequality~\eqref{eq:HS} to $C_2(AZB)$ yields
+\[
+  u_1^2 u_2^2 + u_1^2 u_3^2 + u_2^2 u_3^2
+  = \|C_2(AZB)\|_2^2
+  \le \|C_2(ZAB)\|_2^2
+  = v_1^2 v_2^2 + v_1^2 v_3^2 + v_2^2 v_3^2.
+\]
+By Cauchy--Schwarz and the elementary inequality $\sqrt{c_1^2 + c_2^2 + c_3^2} \le c_1 + c_2 + c_3$ for $c_j \ge 0$,
+\begin{align*}
+  u_1 u_2 + u_1 u_3 + u_2 u_3
+  &\le \sqrt{3\bigl(u_1^2 u_2^2 + u_1^2 u_3^2 + u_2^2 u_3^2\bigr)} \\
+  &\le \sqrt{3\bigl(v_1^2 v_2^2 + v_1^2 v_3^2 + v_2^2 v_3^2\bigr)}
+   \le \sqrt{3}\,(v_1 v_2 + v_1 v_3 + v_2 v_3).
+\end{align*}
+Combining this with~\eqref{eq:n3-basic} gives
+\begin{align*}
+  \|AZB\|_1^2 = (u_1 + u_2 + u_3)^2
+  &= (u_1^2 + u_2^2 + u_3^2) + 2(u_1 u_2 + u_1 u_3 + u_2 u_3) \\
+  &\le (v_1^2 + v_2^2 + v_3^2) + 2\sqrt{3}\,(v_1 v_2 + v_1 v_3 + v_2 v_3) \\
+  &\le \sqrt{3}\,(v_1 + v_2 + v_3)^2 = \sqrt{3}\,\|ZAB\|_1^2,
+\end{align*}
+so $\|AZB\|_1 \le 3^{1/4}\,\|ZAB\|_1 < \sqrt{2}\,\|ZAB\|_1$.
+
+(3) Direct computation gives
+\begin{align*}
+  A(t)Z(t)B(t) &= \begin{pmatrix} 0 & t & 0 \\ 1 & 0 & 1 \\ 0 & t^2 & 0 \end{pmatrix}
+  \xrightarrow{t \to 0^+} \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}, \\
+  Z(t)A(t)B(t) &= \begin{pmatrix} 0 & t & 0 \\ 1 & 0 & t^2 \\ 0 & 1 & 0 \end{pmatrix}
+  \xrightarrow{t \to 0^+} \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}.
+\end{align*}
+The limiting matrices have operator norms $\sqrt{2}$ and $1$, respectively.
+\end{proof}
+
+\begin{corollary}\label{cor:min-dim}
+Dimension $n = 4$ is the exact minimum dimension in which Bourin's 1999 conjecture~\eqref{eq:bourin} fails: it holds for all symmetric norms when $n \le 3$ (with sharp constants $1$ for $n=2$ and $\sqrt{2}$ for $n=3$) and fails for every $n \ge 4$ (by embedding Theorem~\ref{thm:4x4} into $\Mn$).
+\end{corollary}
+
+\begin{remark}
+The compound-matrix step in Theorem~\ref{thm:lowdim}(2) highlights why $n = 3$ is the exact threshold: $n = 3$ is the largest dimension for which $(C_2(A), C_2(B))$ is automatically a monotone pair for every monotone pair $(A,B) \in \Mnplus$ (for $n \ge 4$, the ordering of $a_1 a_4$ versus $a_2 a_3$ need not match that of $b_1 b_4$ versus $b_2 b_3$).
+\end{remark}
+
+\section{All-Dimension Upper Bounds and Sharp Universal Constant \texorpdfstring{$2$}{2}}
+
+We now prove matching all-dimension upper bounds that close the optimal constant to $2$ both for the operator norm on all normal matrices and for all symmetric norms on Hermitian matrices, while lowering the general normal universal constant from $8$ to $2\sqrt{2}$. The proof uses a finite-dimensional harmonic-mean matrix compression inspired by weighted Hilbert-space interpolation~\cite{Ameur2003}, together with a shared-modulus trace contraction for the two endpoints $T = ZAB$ and $R = ABZ$.
+
+\begin{theorem}\label{thm:upper}
+Let $n \ge 1$, let $(A,B)$ be a monotone pair in $\Mnplus$, let $Z \in \Mn$ be normal, and set $D = AB$.
+\begin{enumerate}
+  \item For every $1 \le k \le n$,
+  \begin{equation}\label{eq:kyfan-doubled}
+    \|AZB\|_{(k)} \le 2\,\|(ZD) \oplus (ZD)\|_{(k)}.
+  \end{equation}
+  In particular, $\|AZB\|_\infty \le 2\,\|ZAB\|_\infty$, and by Corollary~\ref{cor:lower-bound-2} the optimal universal constant for the operator norm is \textbf{exactly $2$}.
+  \item For every symmetric norm $\|\cdot\|$ on $\Mn$,
+  \begin{equation}\label{eq:sym-bounds}
+    \|AZB\| \le 2\sqrt{2}\,\|ZAB\|,
+    \qquad\text{and}\qquad
+    \|AZB\| \le 2\,\|ZAB\| \quad \text{whenever } Z = Z^*.
+  \end{equation}
+  In particular, by Corollary~\ref{cor:lower-bound-2}, the optimal universal constant for Hermitian $Z$ across all symmetric norms is \textbf{exactly $2$}.
+  \item For every Schatten $p$-norm with $1 \le p < \infty$,
+  \begin{equation}\label{eq:schatten-upper}
+    \|AZB\|_p \le 2\,c^{1/p}\,\|ZAB\|_p,
+  \end{equation}
+  where $c = 1$ if $Z = Z^*$ and $c = \sqrt{2}$ for general normal $Z$.
+\end{enumerate}
+\end{theorem}
+
+We establish Theorem~\ref{thm:upper} through two preparatory lemmas for strictly positive definite $A, B$, followed by the Ky Fan and shared-modulus contractions and a limiting argument for singular $A, B$.
+
+\begin{lemma}[Concave envelope of a monotone pair]\label{lem:envelope}
+Suppose $A = \diag(a_1, \dots, a_n)$ and $B = \diag(b_1, \dots, b_n)$ are strictly positive definite and ordered in non-decreasing order ($0 < a_1 \le \cdots \le a_n$ and $0 < b_1 \le \cdots \le b_n$). Set $x_i = (a_i b_i)^2$ and $f_i = a_i^2$ for $1 \le i \le n$. Then there exist finitely many knots $s > 0$ and weights $\mu_s > 0$ such that the piecewise-linear concave function
+\begin{equation}\label{eq:concave-g}
+  g(x) := \sum_s \mu_s \min(x, s) \qquad (x \ge 0)
+\end{equation}
+satisfies
+\begin{equation}\label{eq:envelope-2}
+  f_i \le g(x_i) \le 2 f_i \qquad (1 \le i \le n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $x_i = x_j$, monotonicity of $(a_k)$ and $(b_k)$ forces $a_i = a_j$ and $b_i = b_j$, so duplicate nodes $(x_i, f_i)$ may be merged. As $x_i$ increases, $f_i = a_i^2$ is non-decreasing while $f_i / x_i = 1 / b_i^2$ is non-increasing.
+
+Let $g : [0,\infty) \to [0,\infty)$ be the upper concave hull of the finite point set $\{(0,0)\} \cup \{(x_i, f_i)\}_{i=1}^n$, extended horizontally beyond $\max_i x_i$. Then $g$ is non-decreasing, concave, piecewise linear, and vanishes at $0$. Letting $s > 0$ range over the interior breakpoints of $g$ and $\mu_s > 0$ denote the corresponding downward jump in slope at $s$, comparing slopes and the value at $0$ yields the representation~\eqref{eq:concave-g}.
+
+Clearly $g(x_i) \ge f_i$ for every $i$. For the upper bound, fix an index $i$ and consider the affine function $\ell_i(x) = f_i(1 + x / x_i)$. Every point $(x_j, f_j)$ lies on or below $\ell_i$: if $x_j \le x_i$, then $f_j \le f_i \le \ell_i(x_j)$; if $x_j \ge x_i$, then $f_j / x_j \le f_i / x_i$ implies $f_j \le (x_j / x_i) f_i \le \ell_i(x_j)$. Since $(0,0)$ also lies below $\ell_i$, the upper concave hull satisfies $g(x) \le \ell_i(x)$ everywhere. Evaluating at $x = x_i$ gives $g(x_i) \le \ell_i(x_i) = 2 f_i$, proving~\eqref{eq:envelope-2}.
+\end{proof}
+
+\begin{lemma}[Harmonic-mean matrix compression]\label{lem:compression}
+Under the hypotheses of Lemma~\ref{lem:envelope}, let $D = AB$, $T = ZD$, and $R = DTD^{-1} = DZ$ for any $Z \in \Mn$. For each knot $s > 0$ in~\eqref{eq:concave-g}, set $h_s(x) = \frac{sx}{s+x}$ and $h(x) = \sum_s \mu_s h_s(x)$, and define the positive definite diagonal matrices $H_s = h_s(D^2)^{1/2}$ and $H = h(D^2)^{1/2}$. Then
+\begin{equation}\label{eq:H-sandwich}
+  \frac{1}{2} A^2 \preceq H^2 \preceq 2 A^2,
+\end{equation}
+and there exist diagonal positive semidefinite matrices $W_{s,0}, W_{s,1}$ such that
+\begin{equation}\label{eq:HTH-identity}
+  H T H^{-1} = \sum_s W_{s,0} T W_{s,0} + \sum_s W_{s,1} R W_{s,1},
+  \qquad
+  \sum_s \bigl(W_{s,0}^2 + W_{s,1}^2\bigr) = I_n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For all $x, s > 0$, $\frac{1}{2}\min(x,s) \le \frac{sx}{s+x} \le \min(x,s)$, so $\frac{1}{2}g(x) \le h(x) \le g(x)$. Combining this with~\eqref{eq:envelope-2} yields $\frac{1}{2} f_i \le h(x_i) \le 2 f_i$ for each $i$, which is~\eqref{eq:H-sandwich}.
+
+Next, since $H_s^{-2} = s^{-1} I_n + D^{-2}$, direct expansion gives
+\begin{equation}\label{eq:Hs-identity}
+  H_s T H_s^{-1} = H_s T (s^{-1} I_n + D^{-2}) H_s
+  = C_{s,0} T C_{s,0} + C_{s,1} R C_{s,1},
+\end{equation}
+where $C_{s,0} = s^{-1/2} H_s$ and $C_{s,1} = D^{-1} H_s$ are diagonal and satisfy $C_{s,0}^2 + C_{s,1}^2 = H_s^2(s^{-1}I_n + D^{-2}) = I_n$. Define $P_s = \sqrt{\mu_s}\, H_s H^{-1}$ and $W_{s,j} = P_s C_{s,j}$ ($j \in \{0,1\}$). Then $\sum_s P_s^2 = (\sum_s \mu_s H_s^2) H^{-2} = I_n$, and multiplying~\eqref{eq:Hs-identity} on both sides by $P_s$ and summing over $s$ yields
+\[
+  H T H^{-1}
+  = \sum_s P_s H_s T H_s^{-1} P_s
+  = \sum_s W_{s,0} T W_{s,0} + \sum_s W_{s,1} R W_{s,1},
+\]
+with $\sum_s (W_{s,0}^2 + W_{s,1}^2) = \sum_s P_s^2 (C_{s,0}^2 + C_{s,1}^2) = \sum_s P_s^2 = I_n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+First assume $A$ and $B$ are strictly positive definite. By unitary invariance we may assume $A, B$ are diagonal in non-decreasing order as in Lemma~\ref{lem:envelope}. Keep the notation $D = AB$, $T = ZD$, $R = DZ$, $H$, and $W_{s,j}$ from Lemma~\ref{lem:compression}.
+
+\medskip
+\noindent\emph{Step 1: Proof of~\eqref{eq:kyfan-doubled} and the operator-norm bound.}
+Define a completely positive linear map $\Phi : \mathbb{M}_{2n} \to \Mn$ by
+\[
+  \Phi(X) := \sum_s \bigl(K_{s,0}^* X K_{s,0} + K_{s,1}^* X K_{s,1}\bigr),
+\]
+where $K_{s,0}, K_{s,1} : \mathbb{C}^n \to \mathbb{C}^{2n}$ are given by $K_{s,0} u = (W_{s,0} u, 0)$ and $K_{s,1} u = (0, W_{s,1} u)$. By~\eqref{eq:HTH-identity}, $\Phi(T \oplus R) = H T H^{-1}$ and
+\[
+  \sum_{s,j} K_{s,j}^* K_{s,j} = \sum_s (W_{s,0}^2 + W_{s,1}^2) = I_n,
+  \qquad
+  \sum_{s,j} K_{s,j} K_{s,j}^*
+  = \left(\sum_s W_{s,0}^2\right) \oplus \left(\sum_s W_{s,1}^2\right)
+  \preceq I_{2n}.
+\]
+Stacking the operators $K_{s,j}$ vertically shows that $\Phi$ is a compression under an isometry, hence contractive in the operator norm: $\|\Phi(X)\|_\infty \le \|X\|_\infty$. By the second inequality, the Hilbert--Schmidt adjoint $\Phi^*(Y) = \sum_{s,j} K_{s,j} Y K_{s,j}^*$ is also contractive in the operator norm, so by duality $\Phi$ is contractive in the trace norm: $\|\Phi(X)\|_1 \le \|X\|_1$.
+
+Using the variational characterization of the Ky Fan $k$-norm,
+\[
+  \|X\|_{(k)} = \inf_{X = X_0 + X_1} \bigl(k\|X_0\|_\infty + \|X_1\|_1\bigr)
+\]
+(where the triangle inequality gives $\le$ and truncating the singular values of $X$ at $s_k(X)$ achieves equality), it follows immediately that $\Phi$ is contractive in every Ky Fan $k$-norm:
+\[
+  \|H T H^{-1}\|_{(k)} = \|\Phi(T \oplus R)\|_{(k)} \le \|T \oplus R\|_{(k)}.
+\]
+From~\eqref{eq:H-sandwich} and simultaneous diagonality of $A$ and $H$, we have $\|A H^{-1}\|_\infty \le \sqrt{2}$ and $\|H A^{-1}\|_\infty \le \sqrt{2}$, so $\|A H^{-1}\|_\infty \|H A^{-1}\|_\infty \le 2$. Since $AZB = A T A^{-1} = (A H^{-1})(H T H^{-1})(H A^{-1})$, submultiplicativity of Ky Fan norms yields
+\begin{equation}\label{eq:kyfan-TR}
+  \|AZB\|_{(k)} \le \|A H^{-1}\|_\infty \|H T H^{-1}\|_{(k)} \|H A^{-1}\|_\infty \le 2\,\|T \oplus R\|_{(k)}.
+\end{equation}
+Because $Z$ is normal, $T^* T = D Z^* Z D = D Z Z^* D = R R^*$, so $T$ and $R$ have identical singular values. Thus $\|T \oplus R\|_{(k)} = \|(ZD) \oplus (ZD)\|_{(k)}$, proving~\eqref{eq:kyfan-doubled}. Setting $k = 1$ gives $\|AZB\|_\infty \le 2\,\|ZAB\|_\infty$.
+
+\medskip
+\noindent\emph{Step 2: Shared-modulus contraction and proof of~\eqref{eq:sym-bounds}--\eqref{eq:schatten-upper}.}
+Let $Q = |T| = (T^* T)^{1/2} = (R R^*)^{1/2} \in \Mnplus$ be the common modulus of $T$ and $R^*$. Extending the partial isometries in the polar decompositions of $T$ and $R$ to unitary matrices $U, V \in \Mn$, we write $T = UQ$ and $R = QV$. When $Z = Z^*$, we have $R = T^* = Q U^*$, so we may choose $V = U^*$.
+
+Set $G_j = \sum_s W_{s,j}^2$ ($j = 0,1$), so $G_0 + G_1 = I_n$ and $0 \preceq G_j \preceq I_n$. Fix $U, V$ and define the linear map $F : \Mn \to \Mn$ by
+\[
+  F(P) := \Phi(UP \oplus PV) = \sum_s W_{s,0} U P W_{s,0} + \sum_s W_{s,1} P V W_{s,1}.
+\]
+Notice that $F(Q) = \Phi(T \oplus R) = H T H^{-1}$. For every $P \in \Mnplus$:
+\begin{itemize}
+  \item Since $\Phi$ is contractive in $\|\cdot\|_\infty$ and $U, V$ are unitary, $\|F(P)\|_\infty \le \|UP \oplus PV\|_\infty = \|P\|_\infty$.
+  \item For the trace norm, factoring $P = P^{1/2} P^{1/2}$ and applying the Cauchy--Schwarz / Schatten H\"older inequality $\|X^* Y\|_1 \le \|X\|_2 \|Y\|_2$ termwise gives
+  \begin{align*}
+    \|W_{s,0} U P W_{s,0}\|_1
+    &\le \|W_{s,0} U P^{1/2}\|_2 \, \|P^{1/2} W_{s,0}\|_2
+     = \bigl(\Tr(W_{s,0}^2 U P U^*)\bigr)^{1/2} \bigl(\Tr(W_{s,0}^2 P)\bigr)^{1/2}, \\
+    \|W_{s,1} P V W_{s,1}\|_1
+    &\le \|W_{s,1} P^{1/2}\|_2 \, \|P^{1/2} V W_{s,1}\|_2
+     = \bigl(\Tr(W_{s,1}^2 P)\bigr)^{1/2} \bigl(\Tr(W_{s,1}^2 V^* P V)\bigr)^{1/2}.
+  \end{align*}
+  Summing over $s$ and applying the scalar Cauchy--Schwarz inequality across all terms $(s,0)$ and $(s,1)$ yields
+  \begin{align}
+    \|F(P)\|_1^2
+    &\le \left(\sum_s \Tr(W_{s,0}^2 P) + \sum_s \Tr(W_{s,1}^2 P)\right)
+         \left(\sum_s \Tr(W_{s,0}^2 U P U^*) + \sum_s \Tr(W_{s,1}^2 V^* P V)\right) \nonumber\\
+    &= \Tr(P)\,\bigl(\Tr(G_0 U P U^*) + \Tr(G_1 V^* P V)\bigr). \label{eq:trace-CS}
+  \end{align}
+\end{itemize}
+For general unitary $U, V$, using $G_0, G_1 \preceq I_n$ bounds the second factor by $\Tr(U P U^*) + \Tr(V^* P V) = 2\Tr(P)$, so $\|F(P)\|_1 \le \sqrt{2}\,\Tr(P)$. When $Z = Z^*$ and $V = U^*$, the second factor simplifies to $\Tr\bigl((G_0 + G_1) U P U^*\bigr) = \Tr(U P U^*) = \Tr(P)$, giving $\|F(P)\|_1 \le \Tr(P)$. Thus in both cases,
+\begin{equation}\label{eq:F-trace}
+  \|F(P)\|_1 \le c\,\Tr(P) \qquad (P \in \Mnplus),
+\end{equation}
+with $c = 1$ if $Z = Z^*$ and $c = \sqrt{2}$ for general normal $Z$.
+
+Now fix any $\lambda \ge 0$ and split $Q \in \Mnplus$ via functional calculus as $Q = Q_0 + Q_1$, where $Q_0 = \min(Q, \lambda I_n) \in \Mnplus$ satisfies $\|Q_0\|_\infty \le \lambda$ and $Q_1 = (Q - \lambda I_n)_+ \in \Mnplus$. For every $1 \le k \le n$, linearity of $F$, the operator-norm contraction, and~\eqref{eq:F-trace} give
+\begin{equation}\label{eq:kyfan-lambda}
+  \|F(Q)\|_{(k)}
+  \le \|F(Q_0)\|_{(k)} + \|F(Q_1)\|_{(k)}
+  \le k\|F(Q_0)\|_\infty + \|F(Q_1)\|_1
+  \le k\lambda + c\,\Tr(Q - \lambda I_n)_+.
+\end{equation}
+Setting $\lambda = s_k(T) = s_k(Q)$ yields
+\[
+  \|H T H^{-1}\|_{(k)} = \|F(Q)\|_{(k)}
+  \le k s_k(Q) + c\sum_{j=1}^k \bigl(s_j(Q) - s_k(Q)\bigr)
+  \le c\sum_{j=1}^k s_j(Q) = c\,\|ZAB\|_{(k)},
+\]
+since $c \ge 1$. Combining this with $\|AZB\|_{(k)} \le 2\|H T H^{-1}\|_{(k)}$ gives $\|AZB\|_{(k)} \le 2c\,\|ZAB\|_{(k)}$ for all $1 \le k \le n$, and Ky Fan's dominance theorem yields~\eqref{eq:sym-bounds}.
+
+For the Schatten $p$-norm bound~\eqref{eq:schatten-upper}, note that for $p = 1$ it follows immediately from~\eqref{eq:F-trace} and $\|AZB\|_1 \le 2\|F(Q)\|_1$. For $p > 1$, subtracting $k\lambda$ in~\eqref{eq:kyfan-lambda} and maximizing over $0 \le k \le n$ gives
+\[
+  \Tr\bigl(|F(Q)| - \lambda I_n\bigr)_+
+  = \max_{0 \le k \le n} \bigl(\|F(Q)\|_{(k)} - k\lambda\bigr)
+  \le c\,\Tr(Q - \lambda I_n)_+ \qquad (\lambda \ge 0).
+\]
+Integrating against $p(p-1)\lambda^{p-2}\,d\lambda$ over $(0,\infty)$ and using the identity $x^p = p(p-1)\int_0^\infty (x - \lambda)_+ \lambda^{p-2}\,d\lambda$ ($x \ge 0$) yields $\|F(Q)\|_p^p \le c\,\|Q\|_p^p$, hence $\|AZB\|_p \le 2\|F(Q)\|_p \le 2 c^{1/p}\|ZAB\|_p$.
+
+\medskip
+\noindent\emph{Step 3: Singular positive semidefinite pairs.}
+If $A, B \in \Mnplus$ are not strictly positive definite, apply~\eqref{eq:kyfan-doubled}--\eqref{eq:schatten-upper} to the strictly positive definite monotone pair $(A + \varepsilon I_n, B + \varepsilon I_n)$ for $\varepsilon > 0$ and let $\varepsilon \downarrow 0$. Since monotonicity is preserved and matrix norms are continuous, all inequalities extend to arbitrary monotone pairs in $\Mnplus$.
+\end{proof}
+
+\medskip
+Theorem~\ref{thm:upper} completely determines the optimal universal constant $2$ for the operator norm (all normal $Z$) and for all symmetric norms on Hermitian matrices, narrowing the remaining general problem from $[2, 8]$ to $[2, 2\sqrt{2}]$:
+
+\begin{question}
+Let $C_{\mathrm{sym}}$ be the smallest universal constant such that $\|AZB\| \le C_{\mathrm{sym}}\,\|ZAB\|$ holds for all $n \ge 1$, all (possibly non-Hermitian) normal $Z \in \Mn$, all monotone pairs $(A,B) \in \Mnplus$, and all symmetric norms $\|\cdot\|$. By Theorem~\ref{thm:upper}, $C_{\mathrm{sym}} \in [2, 2\sqrt{2}]$. Does $C_{\mathrm{sym}} = 2$ hold for all normal $Z$?
+\end{question}
+
+\begin{thebibliography}{9}
+
+\bibitem{Ameur2003}
+Y.~Ameur,
+\emph{The Calder\'on problem for Hilbert couples},
+Ark.\ Mat.\ \textbf{41} (2003), no.~2, 203--231.
+\href{https://doi.org/10.1007/BF02390812}{doi:10.1007/BF02390812}.
+
+\bibitem{Bourin1999}
+J.-C.~Bourin,
+\emph{Some inequalities for norms on matrices and operators},
+Linear Algebra Appl.\ \textbf{292} (1999), no.~1--3, 139--154.
+\href{https://doi.org/10.1016/S0024-3795(99)00024-5}{doi:10.1016/S0024-3795(99)00024-5}.
+
+\bibitem{Bourin2003}
+J.-C.~Bourin,
+\emph{Singular values of compressions, restrictions and dilations},
+Linear Algebra Appl.\ \textbf{360} (2003), 259--272.
+
+\bibitem{Bourin2005}
+J.-C.~Bourin,
+\emph{Singular values of products of positive operators: $AZB$ and $ZAB$},
+Linear Algebra Appl.\ \textbf{407} (2005), 64--70.
+\href{https://doi.org/10.1016/j.laa.2005.04.026}{doi:10.1016/j.laa.2005.04.026}.
+
+\bibitem{Bourin2006}
+J.-C.~Bourin,
+\emph{Matrix versions of some classical inequalities},
+Linear Algebra Appl.\ \textbf{416} (2006), no.~2--3, 890--907.
+
+\bibitem{Bourin2023}
+J.-C.~Bourin,
+\emph{A Journey into Matrix Analysis},
+preprint (2023), \href{https://arxiv.org/abs/2307.03064}{arXiv:2307.03064}.
+
+\bibitem{BourinZhang2026}
+J.-C.~Bourin and T.~Zhang,
+\emph{Matrix Triangle Inequalities: Past, Present, and Future},
+preprint (October 2026), \href{https://arxiv.org/abs/2610.30538}{arXiv:2610.30538}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this preprint or verification code, please cite it as below."
+title: "Disproof of Bourin's 1999 Norm Inequality Conjecture and Sharp Universal Constants"
+type: software
+authors:
+  - family-names: "Cao"
+    given-names: "Sen"
+date-released: "2026-11-29"
+version: "1.0.0"
+doi: "10.5281/zenodo.24632884"
+url: "https://doi.org/10.5281/zenodo.24632884"
+license: "CC-BY-4.0"
+keywords:
+  - "unitarily invariant norms"
+  - "matrix inequalities"
+  - "Bourin conjecture"
+  - "normal matrices"
+  - "monotone pairs"
+  - "Ky Fan norms"
+  - "Schatten p-norms"
+  - "sharp constants"
+preferred-citation:
+  type: article
+  title: "Disproof of Bourin's 1999 Norm Inequality Conjecture and Sharp Universal Constants"
+  authors:
+    - family-names: "Cao"
+      given-names: "Sen"
+  doi: "10.5281/zenodo.24632884"
+  year: 2026
+  month: 11
