@@ -2,7 +2,7 @@
 
 An explicit four-by-four integer example disproves Bourin's proposed $\sqrt{2}$ bound for unitarily invariant matrix norms.
 
-**Manuscript** [Read the paper](paper/Disproof_and_Sharp_Constants_for_Bourins_1999_Conjecture.pdf) · [TeX source](paper/Disproof_and_Sharp_Constants_for_Bourins_1999_Conjecture.tex)
+**Manuscript** [Read the paper (PDF)](paper/Disproof_and_Sharp_Constants_for_Bourins_1999_Conjecture.pdf)
 
 **Status** Public preprint · **Archive version** v1 · 2026-11-28
 
